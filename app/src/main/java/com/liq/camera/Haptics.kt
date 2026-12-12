@@ -10,10 +10,11 @@ import android.view.View
 
 /**
  * Haptic vocabulary for LIQ.
- *  tick    -> focus / zoom steps (lightest)
- *  click   -> toggles and buttons
+ *  tick    -> focus, zoom steps, chip changes (lightest)
+ *  click   -> toggles, buttons, countdown beats
  *  heavy   -> shutter press
- *  double  -> camera flip
+ *  double  -> camera flip, cancel, errors
+ *  ramp    -> rising buzz when the self-timer fires
  *  confirm -> photo saved
  */
 class Haptics(context: Context, private val view: View) {
@@ -42,6 +43,21 @@ class Haptics(context: Context, private val view: View) {
     fun heavy() = play(VibrationEffect.EFFECT_HEAVY_CLICK, HapticFeedbackConstants.LONG_PRESS)
 
     fun double() = play(VibrationEffect.EFFECT_DOUBLE_CLICK, HapticFeedbackConstants.CONTEXT_CLICK)
+
+    fun ramp() {
+        val v = vibrator
+        if (v != null && v.hasAmplitudeControl()) {
+            v.vibrate(
+                VibrationEffect.createWaveform(
+                    longArrayOf(0, 18, 28, 22, 28, 28, 28, 40),
+                    intArrayOf(0, 50, 0, 100, 0, 180, 0, 255),
+                    -1,
+                )
+            )
+        } else {
+            heavy()
+        }
+    }
 
     fun confirm() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {

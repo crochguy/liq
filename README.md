@@ -8,28 +8,46 @@ Kotlin, Jetpack Compose, CameraX, ML Kit (on-device).
 
 | Gesture | Action | Haptic |
 |---|---|---|
-| Tap viewfinder | Focus + exposure, bracket moves there | light tick |
+| Tap viewfinder | Focus + exposure, bracket glides there with a ripple | tick |
 | Pinch | Zoom (tick every 0.5x) | tick |
-| Double tap | Flip front/back camera | double click |
-| Tap dot-matrix tile | Shutter, saves to Pictures/LIQ | heavy click, then confirm |
-| Volume up/down | Shutter | heavy click, then confirm |
-| Tap ON/OFF bar | Live scene captions on/off | click |
+| Double tap | Flip front/back camera (3D card flip) | double click |
+| Tap dot-matrix tile | Shutter (or start the self-timer) | heavy click, then confirm |
+| Hold dot-matrix tile | Burst of 5 photos | heavy / click, then confirm |
+| Volume up/down | Shutter | same as above |
+| Tap the yellow tile's handle | Show / hide control chips | tick |
+| Tap the ON/OFF bar | Live scene captions on/off | click |
 
-The dot grid reacts to scene brightness and pulses on capture.
+### Control chips
+FLASH (off / auto / on), TIMER (off / 3s / 10s), GRID (rule of thirds),
+TORCH, EV (exposure -2 to +2).
+Tap the shutter again during a countdown to cancel it.
+
+### Animations
+- Shutter: blades close and open, white flash, viewfinder punch, dots ripple,
+  and the captured frame shrinks and flies into the dot tile.
+- Self-timer: big countdown digits, dots kick each second, rising haptic buzz at zero.
+- Every button springs down when pressed; chips slide up with a bounce.
+
+Photos are saved to Pictures/LIQ.
 
 ## Build on GitHub (no Android SDK needed on the phone)
 
-From Termux, inside this folder:
+First time, from Termux inside this folder:
 
 ```
 bash publish.sh
 ```
 
-This creates the repo, pushes, and tags `v1.0.0`. GitHub Actions builds the APK
-and attaches `LIQ.apk` to the Release. Any push to `main` also produces a
-downloadable build under Actions > Artifacts.
+For later updates:
 
-## Local build (PC with Android Studio / JDK 17)
+```
+bash update.sh v1.1.0
+```
+
+GitHub Actions builds the APK and attaches `LIQ.apk` to the Release.
+Any push to `main` also produces a downloadable build under Actions > Artifacts.
+
+## Local build (PC with JDK 17)
 
 ```
 gradle assembleRelease
